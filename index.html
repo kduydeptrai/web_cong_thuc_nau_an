@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>HMB Agency - 30 Công thức nấu ăn ngon mỗi ngày</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #fef9f4;
+      color: #3e2c1b;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    header {
+      background: linear-gradient(135deg, #b45f2a, #8b4513);
+      color: white;
+      padding: 20px 0 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      color: #ffddbb;
+    }
+
+    .search-section {
+      margin: 14px 0 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-wrapper {
+      flex: 2;
+      min-width: 200px;
+      display: flex;
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .search-wrapper input {
+      flex: 1;
+      border: none;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-wrapper button {
+      background: #ff9f4b;
+      border: none;
+      color: white;
+      padding: 0 22px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .search-wrapper button:hover {
+      background: #e07b2c;
+    }
+
+    .category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .category-filter::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      border: 1px solid #ffe0c0;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .category-btn.active, .category-btn:hover {
+      background: #ffb26b;
+      border-color: #ffb26b;
+      color: #4d2e1b;
+      font-weight: bold;
+    }
+
+    /* Grid hiển thị: desktop tự động, mobile 2 cột */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 25px 0 40px;
+      flex: 1;
+    }
+
+    .recipe-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(140, 90, 40, 0.10);
+      transition: transform 0.25s, box-shadow 0.3s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #ffe8d6;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 28px rgba(160, 100, 30, 0.18);
+    }
+
+    .card-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: #f3d9c3;
+    }
+
+    .card-category {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ff8c42cc;
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-content {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-bottom: 8px;
+      color: #4a2c17;
+    }
+
+    .ingredients-preview {
+      font-size: 0.8rem;
+      color: #6b4f38;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 8px;
+    }
+
+    .ingredient-tag {
+      background: #fff3e6;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      color: #8b5a34;
+    }
+
+    #homeView, #detailView {
+      transition: opacity 0.2s;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Detail page */
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #8b4513;
+      cursor: pointer;
+      margin: 16px 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: #fff5ec;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #ffe6d0;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 12px 0 20px;
+    }
+
+    .detail-img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #f3d9c3;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .detail-category-badge {
+      background: #b45f2a;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      display: inline-block;
+      width: fit-content;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+
+    .detail-description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #5a3d2b;
+      margin: 12px 0 20px;
+      font-style: italic;
+      background: #fff9f3;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border-left: 4px solid #b45f2a;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0 16px;
+      color: #7b5e47;
+    }
+
+    .detail-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff3e6;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+    }
+
+    .detail-ingredients {
+      background: #fff7ef;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 20px 0;
+    }
+
+    .detail-ingredients h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #4a2c17;
+    }
+
+    .ingredient-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .ingredient-list li {
+      background: white;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      font-size: 0.9rem;
+    }
+
+    .ingredient-list li i {
+      color: #b45f2a;
+      font-size: 0.7rem;
+    }
+
+    .steps-section {
+      margin: 20px 0 35px;
+    }
+
+    .steps-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: #4a2c17;
+    }
+
+    .step-item {
+      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fffaf5;
+      padding: 14px 16px;
+      border-radius: 14px;
+      transition: 0.2s;
+    }
+
+    .step-item:hover {
+      background: #fff3e6;
+    }
+
+    .step-number {
+      background: #b45f2a;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .tip-box {
+      background: #fff8e7;
+      border: 1px dashed #e0a449;
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+    }
+
+    .tip-box i {
+      color: #e0a449;
+      font-size: 1.2rem;
+      margin-top: 2px;
+    }
+
+    .no-result {
+      text-align: center;
+      padding: 50px 16px;
+      color: #7b5e47;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #2e1e12;
+      color: #e7cfb0;
+      margin-top: auto;
+    }
+
+    .footer-top {
+      padding: 40px 0 25px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .footer-col h4 {
+      color: #ffb26b;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background: #ffb26b;
+    }
+
+    .footer-about p {
+      line-height: 1.7;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #e7cfb0;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffb26b;
+      transform: translateX(4px);
+    }
+
+    .footer-links a i {
+      font-size: 0.6rem;
+      color: #ffb26b;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .footer-contact-item i {
+      color: #ffb26b;
+      font-size: 1rem;
+      margin-top: 2px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      color: #ffb26b;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: #ffb26b;
+      color: #2e1e12;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding: 16px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #a68b70;
+    }
+
+    .footer-bottom a {
+      color: #ffb26b;
+      text-decoration: none;
+    }
+
+    .footer-bottom .divider {
+      margin: 0 6px;
+      opacity: 0.5;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 1.5rem;
+      }
+      .logo i {
+        font-size: 1.6rem;
+      }
+      .search-wrapper input {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+      .search-wrapper button {
+        padding: 0 16px;
+        font-size: 0.85rem;
+      }
+      .category-btn {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Mobile: 2 thẻ 1 hàng */
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 10px;
+      }
+      .recipe-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 20px 0 30px;
+      }
+      .card-img {
+        height: 130px;
+      }
+      .card-content {
+        padding: 10px 10px 12px;
+      }
+      .card-title {
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+      }
+      .card-category {
+        top: 6px;
+        left: 6px;
+        padding: 3px 8px;
+        font-size: 0.6rem;
+      }
+      .ingredient-tag {
+        font-size: 0.65rem;
+        padding: 2px 6px;
+      }
+      .ingredients-preview {
+        gap: 3px;
+        margin: 4px 0 6px;
+      }
+      .detail-meta {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .detail-img {
+        max-height: 250px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .card-img {
+        height: 110px;
+      }
+      .card-title {
+        font-size: 0.8rem;
+      }
+      .card-category {
+        font-size: 0.55rem;
+        padding: 2px 6px;
+      }
+      .ingredient-tag {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-utensils"></i> HMB Agency
+      </div>
+      <div class="search-section">
+        <div class="search-wrapper">
+          <input type="text" id="searchInput" placeholder="Tìm tên món hoặc nguyên liệu...">
+          <button id="searchBtn"><i class="fas fa-search"></i> Tìm</button>
+        </div>
+      </div>
+      <div class="category-filter" id="categoryContainer">
+        <button class="category-btn active" data-category="all">Tất cả</button>
+        <button class="category-btn" data-category="xào">Xào</button>
+        <button class="category-btn" data-category="luộc">Luộc</button>
+        <button class="category-btn" data-category="chiên">Chiên</button>
+        <button class="category-btn" data-category="rán">Rán</button>
+        <button class="category-btn" data-category="hấp">Hấp</button>
+        <button class="category-btn" data-category="nướng">Nướng</button>
+        <button class="category-btn" data-category="kho">Kho</button>
+        <button class="category-btn" data-category="canh">Canh</button>
+        <button class="category-btn" data-category="gỏi">Gỏi</button>
+        <button class="category-btn" data-category="lẩu">Lẩu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="homeView">
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div id="noResultMessage" class="no-result hidden">
+        <i class="fas fa-search" style="font-size:2rem; opacity:0.5;"></i>
+        <p>Không tìm thấy công thức phù hợp.</p>
+      </div>
+    </div>
+
+    <div id="detailView" class="hidden">
+      <button class="back-btn" id="backToHomeBtn"><i class="fas fa-arrow-left"></i> Quay lại danh sách</button>
+      <div id="detailContent"></div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <h4><i class="fas fa-utensils"></i> HMB Agency</h4>
+            <p>HMB Agency là website chia sẻ công thức nấu ăn ngon mỗi ngày, với hơn 30 công thức đa dạng từ xào, luộc, chiên, rán đến hấp, nướng, kho, canh, lẩu...</p>
+            <p>Mang đến cảm hứng nấu nướng cho mọi gia đình Việt. Công thức đơn giản, dễ làm, nguyên liệu dễ tìm.</p>
+            <div class="footer-social">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+              <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Liên kết nhanh</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Trang chủ</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Tất cả công thức</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Công thức mới nhất</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Mẹo nấu ăn</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Gửi công thức của bạn</a></li>
+              <li><a href="#"><i class="fas fa-chevron-right"></i> Về chúng tôi</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Danh mục phổ biến</h4>
+            <ul class="footer-links">
+              <li><a href="#" onclick="document.querySelector('[data-category=xào]').click()"><i class="fas fa-chevron-right"></i> Món xào</a></li>
+              <li><a href="#" onclick="document.querySelector('[data-category=luộc]').click()"><i class="fas fa-chevron-right"></i> Món luộc</a></li>
+              <li><a href="#" onclick="document.querySelector('[data-category=chiên]').click()"><i class="fas fa-chevron-right"></i> Món chiên</a></li>
+              <li><a href="#" onclick="document.querySelector('[data-category=nướng]').click()"><i class="fas fa-chevron-right"></i> Món nướng</a></li>
+              <li><a href="#" onclick="document.querySelector('[data-category=kho]').click()"><i class="fas fa-chevron-right"></i> Món kho</a></li>
+              <li><a href="#" onclick="document.querySelector('[data-category=lẩu]').click()"><i class="fas fa-chevron-right"></i> Món lẩu</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Liên hệ</h4>
+            <div class="footer-contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <strong>Hotline:</strong><br>
+                <a href="tel:0855555140" style="color:#ffb26b; text-decoration:none;">0855 555 140</a>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email:</strong><br>
+                <a href="mailto:hmb.agency.group@gmail.com" style="color:#ffb26b; text-decoration:none;">hmb.agency.group@gmail.com</a>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Địa chỉ:</strong><br>
+                Việt Nam
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Giờ làm việc:</strong><br>
+                Thứ 2 - Thứ 7: 8:00 - 18:00
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>
+          &copy; 2025 <a href="#">HMB Agency</a>. Tất cả quyền được bảo lưu.
+          <span class="divider">|</span>
+          <a href="#">Điều khoản sử dụng</a>
+          <span class="divider">|</span>
+          <a href="#">Chính sách bảo mật</a>
+          <span class="divider">|</span>
+          Thiết kế bởi HMB Agency
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+
+      const recipes = [
+        // XÀO (5 món)
+        {
+          id: 1,
+          title: "Thịt bò xào cần tỏi",
+          category: "xào",
+          image: DEFAULT_IMAGE,
+          ingredients: ["300g thịt bò thăn", "200g cần tỏi", "1 củ hành tây", "3 tép tỏi", "1 thìa dầu hào", "1/2 thìa tiêu xay", "1 thìa dầu ăn", "1 thìa nước tương", "1/2 thìa bột năng"],
+          description: "Món xào đậm đà với thịt bò mềm ngọt, cần tỏi giòn thơm, thích hợp ăn cùng cơm nóng trong những ngày se lạnh.",
+          prepTime: "15 phút",
+          cookTime: "10 phút",
+          serving: "2-3 người",
+          steps: [
+            "Thịt bò thái mỏng ngang thớ, ướp với dầu hào, nước tương, tiêu, bột năng trong 10 phút cho thấm vị.",
+            "Cần tỏi nhặt bỏ lá già, rửa sạch, cắt khúc dài khoảng 4-5cm. Hành tây bóc vỏ, thái múi cau mỏng. Tỏi băm nhuyễn.",
+            "Bắc chảo lên bếp, đun nóng 1 thìa dầu ăn, phi thơm tỏi băm đến khi vàng nhẹ.",
+            "Cho thịt bò vào xào lửa lớn, đảo nhanh tay trong 1-2 phút đến khi thịt vừa chín tái, trút ra đĩa riêng.",
+            "Trong chảo còn lại, cho thêm chút dầu, xào cần tỏi và hành tây trong 2 phút. Nêm thêm chút nước tương cho đậm đà.",
+            "Cho thịt bò trở lại chảo, đảo đều cùng rau trong 30 giây rồi tắt bếp. Dọn ra đĩa, rắc thêm tiêu xay lên trên."
+          ],
+          tip: "Để thịt bò mềm, nên thái ngang thớ và xào lửa thật lớn. Không xào quá lâu sẽ khiến thịt bị dai."
+        },
+        {
+          id: 2,
+          title: "Rau muống xào tỏi",
+          category: "xào",
+          image: DEFAULT_IMAGE,
+          ingredients: ["1 bó rau muống (khoảng 400g)", "4-5 tép tỏi", "2 thìa dầu ăn", "1 thìa nước mắm", "1/2 thìa bột ngọt (tùy chọn)", "1/2 thìa đường"],
+          description: "Rau muống xào tỏi giòn xanh, thơm lừng mùi tỏi phi, là món ăn dân dã không thể thiếu trong bữa cơm gia đình Việt.",
+          prepTime: "10 phút",
+          cookTime: "5 phút",
+          serving: "2-3 người",
+          steps: [
+            "Rau muống nhặt bỏ lá úa, cắt bỏ phần gốc già, rửa sạch nhiều lần với nước, để ráo.",
+            "Tỏi bóc vỏ, đập dập rồi băm nhỏ. Có thể để lại vài tép tỏi nguyên để trang trí.",
+            "Đun sôi một nồi nước, cho rau muống vào chần sơ trong 30 giây rồi vớt ra ngay, thả vào tô nước đá lạnh để giữ màu xanh và độ giòn.",
+            "Bắc chảo lên bếp, cho dầu ăn vào đun nóng. Phi thơm tỏi băm đến khi vàng giòn, dậy mùi thơm.",
+            "Vớt rau muống ra khỏi nước đá, để ráo nước hoàn toàn. Cho rau vào chảo tỏi, nêm nước mắm, đường, bột ngọt.",
+            "Xào nhanh tay trên lửa lớn trong 1-2 phút cho rau thấm gia vị. Tắt bếp, dọn ra đĩa, rắc tỏi phi giòn lên trên."
+          ],
+          tip: "Chần rau trước khi xào và ngâm nước đá giúp rau giữ được màu xanh đẹp mắt và độ giòn ngon."
+        },
+        {
+          id: 3,
+          title: "Mực xào chua ngọt",
+          category: "xào",
+          image: DEFAULT_IMAGE,
+          ingredients: ["400g mực tươi", "1/2 quả dứa", "2 quả cà chua", "1 củ hành tây", "2 tép tỏi", "3 thìa tương cà", "1 thìa đường", "1 thìa nước mắm", "Dầu ăn, tiêu"],
+          description: "Mực giòn sần sật kết hợp cùng dứa chua ngọt và cà chua tươi, tạo nên món xào hấp dẫn, bắt cơm.",
+          prepTime: "20 phút",
+          cookTime: "10 phút",
+          serving: "3-4 người",
+          steps: [
+            "Mực làm sạch, bỏ túi mực và mai, rửa với nước muối loãng, để ráo. Khứa vảy rồng trên thân mực rồi cắt miếng vừa ăn.",
+            "Dứa gọt vỏ, cắt mắt, thái miếng vừa. Cà chua rửa sạch, bổ múi cau. Hành tây thái múi. Tỏi băm nhỏ.",
+            "Đun sôi một nồi nước, cho mực vào chần sơ trong 30 giây rồi vớt ra ngay, để ráo.",
+            "Pha nước sốt: trộn đều tương cà, đường, nước mắm và 3 thìa nước lọc.",
+            "Bắc chảo lên bếp, phi thơm tỏi với dầu ăn. Cho dứa, cà chua, hành tây vào xào trước trong 2 phút.",
+            "Đổ mực vào chảo, rưới nước sốt lên, xào nhanh tay trên lửa lớn trong 1-2 phút. Nêm nếm lại cho vừa miệng, rắc tiêu, tắt bếp."
+          ],
+          tip: "Không xào mực quá lâu vì mực sẽ bị dai và teo lại. Chần sơ trước khi xào giúp mực săn và không ra nước."
+        },
+        {
+          id: 4,
+          title: "Đậu que xào thịt bằm",
+          category: "xào",
+          image: DEFAULT_IMAGE,
+          ingredients: ["300g đậu que", "150g thịt heo bằm", "3 tép tỏi", "1 thìa dầu hào", "1 thìa nước tương", "1/2 thìa đường", "Dầu ăn, tiêu"],
+          description: "Đậu que giòn ngọt quyện với thịt bằm đậm đà, món xào đơn giản mà hao cơm vô cùng.",
+          prepTime: "10 phút",
+          cookTime: "8 phút",
+          serving: "2-3 người",
+          steps: [
+            "Đậu que tước bỏ xơ hai bên, rửa sạch, cắt khúc dài khoảng 4cm.",
+            "Thịt bằm ướp với chút tiêu, nước tương trong 5 phút. Tỏi băm nhuyễn.",
+            "Đun sôi nước, cho đậu que vào chần sơ 1 phút rồi vớt ra ngâm nước lạnh cho giòn.",
+            "Bắc chảo, phi thơm tỏi, cho thịt bằm vào xào săn, tơi ra.",
+            "Cho đậu que vào xào cùng, nêm dầu hào, đường. Đảo đều 2-3 phút cho thấm gia vị.",
+            "Nêm nếm lại, rắc tiêu, tắt bếp và dọn ra đĩa."
+          ],
+          tip: "Chần đậu que trước khi xào giúp đậu chín đều, giữ màu xanh đẹp và độ giòn."
+        },
+        {
+          id: 5,
+          title: "Miến xào cua",
+          category: "xào",
+          image: DEFAULT_IMAGE,
+          ingredients: ["200g miến dong", "100g thịt cua", "50g nấm hương", "1 củ cà rốt", "2 cây hành lá", "1 thìa dầu hào", "1 thìa nước tương", "Dầu ăn, tiêu, hành khô"],
+          description: "Miến dai dai quyện với thịt cua ngọt thơm, nấm hương và cà rốt tạo nên món ăn thanh nhã mà đầy đủ dinh dưỡng.",
+          prepTime: "15 phút",
+          cookTime: "12 phút",
+          serving: "3-4 người",
+          steps: [
+            "Miến dong ngâm nước lạnh cho mềm (khoảng 10 phút), vớt ra để ráo, cắt ngắn bớt cho dễ xào.",
+            "Nấm hương ngâm nở, rửa sạch, thái sợi. Cà rốt gọt vỏ, thái sợi. Hành lá cắt khúc. Hành khô băm nhỏ.",
+            "Bắc chảo, phi thơm hành khô, cho thịt cua vào xào sơ đến khi chín, nêm chút tiêu, trút ra đĩa.",
+            "Trong chảo đó, thêm dầu, xào nấm hương và cà rốt trong 2 phút.",
+            "Cho miến vào chảo, nêm dầu hào, nước tương, dùng đũa đảo đều để miến thấm gia vị và không bị dính.",
+            "Khi miến đã săn lại, cho thịt cua và hành lá vào, đảo thêm 1 phút rồi tắt bếp. Dọn nóng."
+          ],
+          tip: "Không ngâm miến bằng nước nóng vì sẽ làm miến bị nát khi xào. Dùng đũa đảo miến thay vì thìa để miến không bị đứt gãy."
+        },
+        // LUỘC (4 món)
+        {
+          id: 6,
+          title: "Thịt ba chỉ luộc",
+          category: "luộc",
+          image: DEFAULT_IMAGE,
+          ingredients: ["500g thịt ba chỉ", "1 củ hành khô", "1 nhánh gừng", "Muối, tiêu", "Dưa leo ăn kèm", "Mắm nêm hoặc nước mắm tỏi ớt"],
+          description: "Thịt ba chỉ luộc trắng mềm, thái mỏng chấm mắm nêm đậm đà, ăn kèm dưa leo tươi mát – món ăn dân dã mà cực kỳ hao cơm.",
+          prepTime: "5 phút",
+          cookTime: "25 phút",
+          serving: "3-4 người",
+          steps: [
+            "Thịt ba chỉ rửa sạch, cạo sạch bì. Có thể dùng muối chà xát lên bì để khử mùi.",
+            "Đun sôi khoảng 1.5 lít nước, cho hành khô đập dập, gừng thái lát và 1 thìa muối vào.",
+            "Khi nước sôi, thả thịt vào, đậy nắp, đun sôi trở lại rồi hạ lửa vừa, luộc trong 20-25 phút.",
+            "Dùng đũa xiên qua miếng thịt, nếu không còn nước đỏ chảy ra là thịt đã chín.",
+            "Vớt thịt ra, ngâm ngay vào tô nước đá lạnh khoảng 10 phút để thịt trắng và săn chắc.",
+            "Thái thịt thành lát mỏng vừa ăn, xếp ra đĩa, ăn kèm dưa leo và chấm mắm nêm hoặc nước mắm tỏi ớt."
+          ],
+          tip: "Ngâm thịt vào nước đá lạnh sau khi luộc giúp thịt trắng, săn và dễ thái mỏng hơn mà không bị nát."
+        },
+        {
+          id: 7,
+          title: "Gà luộc lá chanh",
+          category: "luộc",
+          image: DEFAULT_IMAGE,
+          ingredients: ["1 con gà ta (khoảng 1.2kg)", "10 lá chanh", "1 củ gừng", "2 củ hành khô", "Muối hạt", "Muối tiêu chanh (chấm)", "Lá chanh thái chỉ"],
+          description: "Gà luộc vàng óng, thơm nức mùi lá chanh và gừng, da giòn, thịt ngọt mềm. Món ăn không thể thiếu trong mâm cỗ ngày lễ Tết.",
+          prepTime: "15 phút",
+          cookTime: "30 phút",
+          serving: "4-5 người",
+          steps: [
+            "Gà làm sạch, rửa kỹ với nước muối pha loãng, để ráo. Dùng muối hạt chà xát khắp thân gà, rửa lại lần nữa.",
+            "Gừng đập dập, hành khô nướng sơ hoặc để nguyên đập dập. Lá chanh rửa sạch, vò nhẹ cho dậy mùi.",
+            "Cho gà vào nồi, đổ nước ngập mặt gà. Thêm hành khô, gừng, 5 lá chanh và 1 thìa muối hạt.",
+            "Đun sôi, hớt bọt cho nước trong, sau đó hạ lửa nhỏ, đậy nắp luộc khoảng 25-30 phút (tùy kích cỡ gà).",
+            "Kiểm tra gà chín bằng cách xiên đũa vào đùi, nếu nước chảy ra trong là được.",
+            "Vớt gà ra, thả vào tô nước đá lạnh có thả vài lá chanh. Ngâm 10 phút cho da giòn.",
+            "Chặt gà thành miếng vừa ăn, rắc lá chanh thái chỉ lên trên. Pha muối tiêu chanh để chấm."
+          ],
+          tip: "Ngâm gà vào nước đá lạnh sau khi luộc giúp da gà căng bóng, giòn và thịt săn chắc hơn."
+        },
+        {
+          id: 8,
+          title: "Rau cải ngọt luộc",
+          category: "luộc",
+          image: DEFAULT_IMAGE,
+          ingredients: ["500g cải ngọt", "1 thìa muối", "1 thìa dầu ăn", "Nước tương + dầu hào (chấm)"],
+          description: "Rau cải ngọt luộc xanh mướt, giữ được độ ngọt tự nhiên, chấm cùng nước tương dầu hào đậm đà. Món rau đơn giản cho bữa cơm thanh đạm.",
+          prepTime: "5 phút",
+          cookTime: "5 phút",
+          serving: "2-3 người",
+          steps: [
+            "Cải ngọt nhặt bỏ lá già, rửa sạch từng lá dưới vòi nước, để ráo.",
+            "Đun sôi khoảng 2 lít nước, cho 1 thìa muối và 1 thìa dầu ăn vào nồi nước luộc.",
+            "Khi nước sôi thật mạnh, thả rau vào, dùng đũa dìm nhẹ cho rau ngập nước.",
+            "Luộc rau trong 2-3 phút, khi rau vừa chín tới (màu xanh đậm, thân mềm) thì vớt ra ngay.",
+            "Xả rau qua nước lạnh hoặc thả vào tô nước đá để giữ màu xanh và độ giòn.",
+            "Vớt rau ra, để ráo, xếp gọn gàng ra đĩa. Pha nước tương với dầu hào để chấm."
+          ],
+          tip: "Thêm muối và dầu ăn vào nước luộc giúp rau xanh hơn và bóng đẹp. Không luộc quá lâu sẽ làm rau bị nhũn, mất chất."
+        },
+        {
+          id: 9,
+          title: "Trứng luộc lòng đào",
+          category: "luộc",
+          image: DEFAULT_IMAGE,
+          ingredients: ["4 quả trứng gà tươi", "Muối, tiêu", "1 thìa giấm (tùy chọn)"],
+          description: "Trứng luộc lòng đào với lòng đỏ chảy mềm mịn, béo ngậy, thích hợp ăn kèm bánh mì nướng hoặc cơm nóng.",
+          prepTime: "2 phút",
+          cookTime: "6-7 phút",
+          serving: "2 người",
+          steps: [
+            "Trứng gà rửa sạch vỏ, để ở nhiệt độ phòng 10 phút trước khi luộc để tránh nứt vỏ.",
+            "Đun sôi một nồi nước đủ ngập trứng. Có thể thêm chút giấm để nếu trứng có nứt thì lòng trắng không bị trào ra.",
+            "Khi nước sôi mạnh, nhẹ nhàng thả trứng vào bằng thìa, hạ lửa vừa.",
+            "Canh đúng 6 phút cho lòng đào chảy, hoặc 7 phút cho lòng đào hơi đặc hơn.",
+            "Vớt trứng ra, thả ngay vào tô nước đá lạnh. Ngâm 5 phút cho trứng nguội hẳn.",
+            "Bóc vỏ trứng dưới vòi nước chảy nhẹ cho dễ bóc. Cắt đôi, rắc muối tiêu và thưởng thức."
+          ],
+          tip: "Canh thời gian chính xác là bí quyết để có lòng đào hoàn hảo. Trứng nên ở nhiệt độ phòng để không bị nứt khi gặp nước sôi."
+        },
+        // CHIÊN (4 món)
+        {
+          id: 10,
+          title: "Cơm chiên dương châu",
+          category: "chiên",
+          image: DEFAULT_IMAGE,
+          ingredients: ["2 bát cơm nguội", "2 quả trứng gà", "50g lạp xưởng", "30g đậu Hà Lan", "1/2 củ cà rốt", "Hành lá, tỏi", "Dầu ăn, nước tương, tiêu"],
+          description: "Cơm chiên dương châu với từng hạt cơm tơi rời, vàng ươm màu trứng, hòa quyện cùng lạp xưởng và rau củ đầy màu sắc.",
+          prepTime: "10 phút",
+          cookTime: "10 phút",
+          serving: "2 người",
+          steps: [
+            "Cơm nguội dùng tay bóp nhẹ hoặc dùng thìa đánh tơi cho các hạt cơm rời nhau. Tốt nhất là cơm để tủ lạnh qua đêm.",
+            "Lạp xưởng thái hạt lựu nhỏ. Cà rốt gọt vỏ, thái hạt lựu. Đậu Hà Lan rửa sạch. Hành lá cắt nhỏ. Tỏi băm nhuyễn.",
+            "Đun sôi nước, chần sơ cà rốt và đậu Hà Lan trong 1 phút, vớt ra để ráo.",
+            "Bắc chảo, cho dầu ăn, xào lạp xưởng cho ra mỡ và thơm. Trút lạp xưởng ra đĩa riêng.",
+            "Trong chảo còn mỡ, đập trứng vào, đảo nhanh cho trứng tan. Ngay khi trứng còn hơi ướt, đổ cơm vào, dùng thìa đảo đều, ấn nhẹ để cơm tơi và thấm trứng.",
+            "Nêm nước tương, tiêu. Thêm lạp xưởng, cà rốt, đậu Hà Lan vào đảo đều 2 phút. Rắc hành lá, tắt bếp."
+          ],
+          tip: "Sử dụng cơm nguội để trong tủ lạnh sẽ giúp hạt cơm săn và tơi hơn khi chiên. Đảo cơm trên lửa lớn để cơm không bị dính và ướt."
+        },
+        {
+          id: 11,
+          title: "Đậu phụ chiên giòn",
+          category: "chiên",
+          image: DEFAULT_IMAGE,
+          ingredients: ["3 miếng đậu phụ", "Dầu ăn", "Muối", "Tương ớt hoặc xì dầu (chấm)"],
+          description: "Đậu phụ chiên vàng giòn bên ngoài, mềm mịn bên trong, chấm cùng tương ớt cay cay hoặc xì dầu đậm đà.",
+          prepTime: "5 phút",
+          cookTime: "10 phút",
+          serving: "2-3 người",
+          steps: [
+            "Đậu phụ rửa sơ, cắt miếng vừa ăn (hình chữ nhật hoặc vuông dày khoảng 1.5cm).",
+            "Xếp đậu lên khăn giấy sạch, thấm khô hai mặt. Đây là bước quan trọng để đậu không bị bắn dầu.",
+            "Bắc chảo, đổ dầu ngập khoảng 1cm, đun nóng dầu ở lửa vừa.",
+            "Thả nhẹ từng miếng đậu vào chảo, không xếp chồng lên nhau. Chiên mỗi mặt khoảng 3-4 phút đến khi vàng đều.",
+            "Trở mặt đậu nhẹ nhàng, tiếp tục chiên mặt còn lại. Có thể chiên thêm các cạnh bên nếu muốn.",
+            "Gắp đậu ra đĩa có lót giấy thấm dầu. Rắc chút muối tiêu (tùy thích). Dọn kèm tương ớt hoặc xì dầu."
+          ],
+          tip: "Đậu phải thật ráo nước trước khi chiên để không bị bắn dầu. Có thể lăn đậu qua lớp bột năng mỏng trước khi chiên để vỏ ngoài giòn hơn."
+        },
+        {
+          id: 12,
+          title: "Cá rô phi chiên giòn",
+          category: "chiên",
+          image: DEFAULT_IMAGE,
+          ingredients: ["1 con cá rô phi (khoảng 500g)", "Muối, chanh", "Dầu ăn", "Nước mắm gừng (pha sẵn)"],
+          description: "Cá rô phi chiên giòn rụm, da cá vàng ươm, thịt trắng ngọt. Chấm cùng nước mắm gừng cay cay, chua ngọt cực kỳ đưa cơm.",
+          prepTime: "10 phút",
+          cookTime: "15 phút",
+          serving: "2-3 người",
+          steps: [
+            "Cá làm sạch vảy, bỏ mang, ruột, rửa sạch với nước muối loãng và chanh cho hết tanh.",
+            "Dùng dao sắc khứa vài đường chéo trên thân cá để cá dễ chín và thấm gia vị.",
+            "Lau khô cá bằng khăn giấy cả trong lẫn ngoài. Xát nhẹ chút muối lên thân cá.",
+            "Bắc chảo, đổ dầu ngập khoảng 1/3 thân cá. Đun dầu nóng già (thử bằng đầu đũa thấy sủi bọt).",
+            "Thả cá vào chiên lửa vừa. Không lật cá quá sớm, đợi mặt dưới vàng giòn rồi mới lật.",
+            "Chiên mỗi mặt khoảng 6-7 phút đến khi vàng đều. Vớt cá ra giấy thấm dầu.",
+            "Pha nước mắm gừng: nước mắm, đường, chanh, tỏi ớt băm, gừng băm. Dọn cá nóng kèm rau sống."
+          ],
+          tip: "Cá phải được lau thật khô trước khi chiên để da cá giòn và không bị bắn dầu. Chiên lửa vừa để cá chín đều từ trong ra ngoài."
+        },
+        {
+          id: 13,
+          title: "Gà chiên nước mắm",
+          category: "chiên",
+          image: DEFAULT_IMAGE,
+          ingredients: ["500g cánh gà", "4 thìa nước mắm", "2 thìa đường", "3 tép tỏi", "Dầu ăn", "Ớt tươi (tùy chọn)"],
+          description: "Cánh gà chiên giòn rụm, phủ sốt nước mắm đậm đà, ngọt mặn cay hòa quyện. Món nhậu hay món ăn vặt đều cực kỳ hấp dẫn.",
+          prepTime: "15 phút",
+          cookTime: "15 phút",
+          serving: "3-4 người",
+          steps: [
+            "Cánh gà rửa sạch, chặt đôi, để ráo. Ướp với chút muối và tiêu trong 10 phút.",
+            "Bắc chảo dầu nóng, chiên cánh gà lửa vừa đến khi vàng giòn đều các mặt, vớt ra giấy thấm dầu.",
+            "Trong một chảo khác, cho 2 thìa dầu, phi thơm tỏi băm đến khi vàng. Thêm ớt băm nếu thích cay.",
+            "Đổ nước mắm và đường vào chảo tỏi, đun lửa nhỏ, khuấy đều đến khi hỗn hợp sánh lại, sủi bọt nhẹ.",
+            "Cho cánh gà đã chiên vào chảo sốt, đảo nhanh tay trong 1-2 phút cho sốt bám đều quanh cánh gà.",
+            "Tắt bếp, dọn ra đĩa. Có thể rắc thêm tỏi phi giòn và ớt thái lát lên trên."
+          ],
+          tip: "Chiên gà hai lần sẽ giúp gà giòn lâu hơn: lần 1 chiên chín, lần 2 chiên lại lửa lớn cho giòn. Sốt nước mắm nên nấu lửa nhỏ để không bị cháy đắng."
+        },
+        // RÁN (3 món)
+        {
+          id: 14,
+          title: "Bánh rán nhân đậu xanh",
+          category: "rán",
+          image: DEFAULT_IMAGE,
+          ingredients: ["200g bột nếp", "100g đậu xanh cà vỏ", "50g đường", "Vừng trắng", "Dầu ăn", "1 chút muối"],
+          description: "Bánh rán vàng ruộm, lớp vỏ nếp dẻo thơm, nhân đậu xanh ngọt bùi. Món quà vặt tuổi thơ đầy hoài niệm.",
+          prepTime: "30 phút",
+          cookTime: "20 phút",
+          serving: "4-5 người",
+          steps: [
+            "Đậu xanh vo sạch, ngâm nước 2 tiếng hoặc qua đêm. Hấp chín đậu xanh, sau đó tán nhuyễn khi còn nóng.",
+            "Cho đậu xanh vào chảo, thêm đường, sên lửa nhỏ đến khi hỗn hợp dẻo mịn, không dính chảo. Để nguội, vo viên nhỏ.",
+            "Bột nếp trộn với chút muối, từ từ thêm nước ấm, nhào đến khi bột dẻo mịn, không dính tay. Ủ bột 15 phút.",
+            "Chia bột thành từng viên nhỏ, ấn dẹt, cho nhân đậu xanh vào giữa, gói kín và vo tròn.",
+            "Lăn bánh qua vừng trắng, ấn nhẹ cho vừng bám vào.",
+            "Đun dầu nóng, thả bánh vào rán lửa vừa. Khi bánh nổi lên, trở đều cho vàng các mặt. Vớt ra giấy thấm dầu."
+          ],
+          tip: "Rán bánh ở lửa vừa và không để dầu quá nóng để bánh chín đều từ trong ra ngoài, không bị cháy vỏ mà nhân chưa chín."
+        },
+        {
+          id: 15,
+          title: "Nem rán Hà Nội",
+          category: "rán",
+          image: DEFAULT_IMAGE,
+          ingredients: ["200g thịt heo bằm", "50g miến", "30g mộc nhĩ", "1 quả trứng", "Bánh đa nem", "Cà rốt, hành tây", "Gia vị, dầu ăn"],
+          description: "Nem rán giòn tan, nhân thịt mộc nhĩ thơm ngon, chấm nước mắm chua ngọt. Tinh hoa ẩm thực Hà thành trong từng cuốn nem.",
+          prepTime: "25 phút",
+          cookTime: "20 phút",
+          serving: "4 người",
+          steps: [
+            "Miến ngâm nước lạnh cho mềm, cắt ngắn. Mộc nhĩ ngâm nở, thái sợi nhỏ. Cà rốt, hành tây thái sợi mỏng.",
+            "Trộn đều thịt bằm, miến, mộc nhĩ, cà rốt, hành tây, trứng, nêm nước mắm, tiêu, bột ngọt. Để 10 phút cho thấm.",
+            "Trải bánh đa nem ra, múc 1 thìa nhân đặt vào mép bánh, gấp hai mép bên vào rồi cuộn tròn chặt tay.",
+            "Đun dầu nóng vừa (khoảng 160°C), thả nem vào rán. Rán từ từ cho nhân chín.",
+            "Khi nem đã vàng đều, vớt ra. Có thể rán lại lần 2 ở lửa lớn hơn cho nem giòn rụm.",
+            "Pha nước chấm: nước mắm, đường, chanh, tỏi ớt băm, pha loãng với nước lọc. Dọn nem kèm rau sống, bún."
+          ],
+          tip: "Cuốn nem không quá chặt để khi rán nhân nở ra không làm rách bánh. Rán hai lần giúp nem giòn lâu và không bị ỉu."
+        },
+        {
+          id: 16,
+          title: "Bánh chuối rán",
+          category: "rán",
+          image: DEFAULT_IMAGE,
+          ingredients: ["3-4 quả chuối sứ chín", "100g bột mì", "20g bột năng", "1 thìa đường", "1/2 thìa muối", "Vừng đen", "Dầu ăn"],
+          description: "Bánh chuối rán nóng hổi, lớp vỏ bột giòn tan bên ngoài, nhân chuối chín ngọt lịm bên trong. Món ăn vặt đường phố hấp dẫn.",
+          prepTime: "10 phút",
+          cookTime: "10 phút",
+          serving: "2-3 người",
+          steps: [
+            "Chuối bóc vỏ, dùng dao hoặc cây cán bột ép nhẹ cho chuối dẹt ra, không làm nát.",
+            "Trộn bột mì, bột năng, đường, muối. Từ từ thêm nước, khuấy đều đến khi được hỗn hợp sền sệt, mịn. Thêm vừng đen.",
+            "Nhúng chuối vào bột, phủ đều hai mặt.",
+            "Bắc chảo dầu nóng, thả chuối đã nhúng bột vào rán lửa vừa.",
+            "Rán đến khi vàng đều hai mặt, vớt ra giấy thấm dầu.",
+            "Dọn bánh chuối nóng, có thể rắc thêm chút đường bột hoặc chấm mật ong."
+          ],
+          tip: "Nên chọn chuối sứ chín mềm nhưng không quá nẫu để bánh có vị ngọt tự nhiên và không bị nát khi rán."
+        },
+        // HẤP (3 món)
+        {
+          id: 17,
+          title: "Cá hấp xì dầu",
+          category: "hấp",
+          image: DEFAULT_IMAGE,
+          ingredients: ["1 con cá rô phi (hoặc cá chép)", "1 củ gừng", "3 cây hành lá", "4 thìa xì dầu", "1 thìa dầu mè", "Ớt tươi", "Rau mùi"],
+          description: "Cá hấp nóng hổi, thịt cá trắng ngọt thấm đẫm xì dầu đậm đà, thơm lừng mùi gừng hành. Món ăn thanh đạm mà sang trọng.",
+          prepTime: "15 phút",
+          cookTime: "15 phút",
+          serving: "2-3 người",
+          steps: [
+            "Cá làm sạch, bỏ mang ruột, rửa sạch. Khứa vài đường chéo trên thân cá.",
+            "Gừng thái sợi, hành lá cắt khúc, ớt thái lát. Giữ lại một ít hành gừng để trang trí.",
+            "Xếp một lớp gừng và hành lá xuống đáy đĩa sâu lòng, đặt cá lên trên. Nhét gừng hành vào bụng cá và các đường khứa.",
+            "Rưới xì dầu và dầu mè lên mình cá. Đặt đĩa cá vào nồi hấp cách thủy.",
+            "Đậy nắp, hấp lửa lớn trong 12-15 phút tùy kích thước cá (cá to có thể cần 20 phút).",
+            "Khi cá chín, rắc hành lá, gừng sợi và ớt tươi lên trên. Đun nóng 2 thìa dầu ăn, rưới lên cá cho xèo xèo. Dọn nóng."
+          ],
+          tip: "Không hấp cá quá lâu sẽ làm thịt cá bị khô và mất vị ngọt tự nhiên. Rưới dầu nóng lên cá sau khi hấp giúp món ăn dậy mùi thơm đặc trưng."
+        },
+        {
+          id: 18,
+          title: "Bánh bao nhân thịt",
+          category: "hấp",
+          image: DEFAULT_IMAGE,
+          ingredients: ["300g bột mì", "5g men nở", "150ml sữa tươi ấm", "200g thịt heo bằm", "Mộc nhĩ, nấm hương", "Trứng cút luộc", "Hành tím, gia vị"],
+          description: "Bánh bao trắng mềm xốp, nhân thịt mộc nhĩ đậm đà cùng trứng cút bên trong. Bữa sáng nhanh gọn mà đủ chất.",
+          prepTime: "60 phút (ủ bột)",
+          cookTime: "20 phút",
+          serving: "6-8 cái",
+          steps: [
+            "Kích hoạt men: hòa men nở với sữa ấm và 1 thìa đường, để 10 phút cho men nổi bọt.",
+            "Trộn bột mì với men đã kích hoạt, nhào kỹ 10 phút đến khi bột mịn, không dính tay. Ủ bột 45-60 phút cho nở gấp đôi.",
+            "Làm nhân: xào thịt bằm với hành tím, mộc nhĩ, nấm hương thái nhỏ. Nêm nước mắm, tiêu, dầu hào. Để nguội.",
+            "Sau khi bột nở, nhào lại 2 phút cho xẹp bọt khí. Chia bột thành từng viên, cán dẹt.",
+            "Cho nhân thịt và 1 quả trứng cút vào giữa, gói kín, xếp lên giấy nến.",
+            "Ủ bánh thêm 15 phút, sau đó hấp lửa vừa trong 15-18 phút. Không mở nắp khi đang hấp."
+          ],
+          tip: "Không mở nắp nồi trong khi hấp để bánh không bị xẹp. Dùng khăn sạch bọc nắp nồi để nước không nhỏ xuống bánh."
+        },
+        {
+          id: 19,
+          title: "Đậu phụ hấp trứng muối",
+          category: "hấp",
+          image: DEFAULT_IMAGE,
+          ingredients: ["2 miếng đậu phụ non", "2 quả trứng muối", "Hành lá", "Xì dầu", "Dầu mè", "Gừng"],
+          description: "Đậu phụ non mềm mịn hấp cùng trứng muối béo bùi, rưới xì dầu thơm lừng. Món chay thanh đạm mà ngon miệng.",
+          prepTime: "5 phút",
+          cookTime: "10 phút",
+          serving: "2 người",
+          steps: [
+            "Đậu phụ non cắt miếng dày khoảng 2cm, xếp ra đĩa sâu lòng.",
+            "Trứng muối rửa sạch, tách lấy lòng đỏ, dằm nhuyễn hoặc để nguyên nửa quả tùy thích.",
+            "Đặt trứng muối lên trên từng miếng đậu. Thêm vài lát gừng mỏng.",
+            "Rưới 2 thìa xì dầu và 1 thìa dầu mè lên đậu.",
+            "Đặt đĩa vào nồi hấp, hấp lửa vừa trong 8-10 phút cho đậu nóng và trứng chín.",
+            "Lấy ra, rắc hành lá cắt nhỏ. Có thể rưới thêm chút dầu nóng lên trên cho thơm."
+          ],
+          tip: "Dùng đậu phụ non sẽ cho kết cấu mềm mịn như tan trong miệng. Có thể thêm thịt bằm hoặc nấm nếu muốn món ăn phong phú hơn."
+        },
+        // NƯỚNG (3 món)
+        {
+          id: 20,
+          title: "Sườn nướng mật ong",
+          category: "nướng",
+          image: DEFAULT_IMAGE,
+          ingredients: ["500g sườn non", "3 thìa mật ong", "2 thìa dầu hào", "3 tép tỏi", "1 thìa nước tương", "Tiêu, dầu ăn"],
+          description: "Sườn nướng vàng bóng, thơm ngọt mùi mật ong, thịt mềm rụm khỏi xương. Món nướng hấp dẫn cho bữa cơm cuối tuần.",
+          prepTime: "40 phút (ướp)",
+          cookTime: "20 phút",
+          serving: "3-4 người",
+          steps: [
+            "Sườn non rửa sạch, chặt miếng dài khoảng 5-6cm. Đun sôi nước, chần sườn 2 phút rồi rửa lại.",
+            "Pha nước ướp: mật ong, dầu hào, nước tương, tỏi băm, tiêu. Trộn đều với sườn, ướp ít nhất 30 phút (càng lâu càng ngon).",
+            "Làm nóng lò nướng ở 180°C. Xếp sườn lên vỉ, lót giấy bạc khay bên dưới.",
+            "Nướng sườn 10 phút mặt thứ nhất, lấy ra phết thêm nước ướp, lật mặt nướng tiếp 10 phút.",
+            "Tăng nhiệt lên 200°C, nướng thêm 3-5 phút cho mặt ngoài sườn vàng bóng.",
+            "Dọn sườn ra đĩa, rắc tiêu và hành lá. Ăn kèm cơm nóng hoặc bánh mì."
+          ],
+          tip: "Chần sườn qua nước sôi giúp loại bỏ tạp chất và giúp sườn sạch hơn. Phết mật ong vào 5 phút cuối để sườn bóng đẹp và không bị cháy."
+        },
+        {
+          id: 21,
+          title: "Gà nướng muối ớt",
+          category: "nướng",
+          image: DEFAULT_IMAGE,
+          ingredients: ["4 đùi gà", "2 thìa muối ớt", "Sả băm", "Dầu điều", "Tỏi", "Đường"],
+          description: "Đùi gà nướng cay nồng muối ớt, da vàng giòn, thịt mọng nước. Món ăn kích thích vị giác cho những ai yêu thích vị cay.",
+          prepTime: "35 phút (ướp)",
+          cookTime: "25 phút",
+          serving: "3-4 người",
+          steps: [
+            "Đùi gà rửa sạch, dùng dao khứa vài đường cho thấm gia vị.",
+            "Trộn muối ớt, sả băm, tỏi băm, 1 thìa đường và 2 thìa dầu điều thành hỗn hợp sệt.",
+            "Thoa đều hỗn hợp lên đùi gà, massage nhẹ nhàng. Ướp 30 phút.",
+            "Làm nóng lò ở 190°C. Xếp gà lên vỉ nướng.",
+            "Nướng 12 phút mặt da, lật mặt nướng tiếp 12 phút. Có thể phết thêm dầu ướp trong quá trình nướng.",
+            "Gà chín vàng đều, dọn ra đĩa, ăn kèm rau sống và nước chấm muối tiêu chanh."
+          ],
+          tip: "Ướp gà càng lâu càng thấm vị. Nếu không có lò nướng, có thể nướng bằng chảo chống dính hoặc nồi chiên không dầu."
+        },
+        {
+          id: 22,
+          title: "Mực nướng sa tế",
+          category: "nướng",
+          image: DEFAULT_IMAGE,
+          ingredients: ["400g mực ống", "2 thìa sa tế", "Tỏi băm", "Dầu hào", "Đường", "Dầu ăn"],
+          description: "Mực nướng cay thơm sa tế, dai giòn sần sật, đậm đà gia vị. Món nhậu lý tưởng cho những buổi tụ tập bạn bè.",
+          prepTime: "20 phút (ướp)",
+          cookTime: "8 phút",
+          serving: "2-3 người",
+          steps: [
+            "Mực làm sạch, rút mai, bỏ túi mực, rửa sạch. Khứa vảy rồng hoặc cắt khoanh tròn.",
+            "Trộn sốt: sa tế, tỏi băm, 1 thìa dầu hào, 1/2 thìa đường, 1 thìa dầu ăn.",
+            "Thoa đều sốt lên mực, ướp 15-20 phút.",
+            "Xiên mực vào que tre (ngâm nước trước 30 phút để không cháy).",
+            "Nướng mực trên bếp than hoặc lò nướng ở 200°C, mỗi mặt 3-4 phút.",
+            "Trong khi nướng, phết thêm sốt ướp cho mực đậm vị. Mực chín săn lại là được, không nướng quá lâu."
+          ],
+          tip: "Mực rất nhanh chín, chỉ nên nướng đến khi săn và dậy mùi thơm. Nướng quá lâu mực sẽ bị dai và khô."
+        },
+        // KHO (3 món)
+        {
+          id: 23,
+          title: "Cá basa kho tộ",
+          category: "kho",
+          image: DEFAULT_IMAGE,
+          ingredients: ["400g cá basa", "3 thìa nước mắm", "2 thìa đường", "Tiêu, ớt", "Hành khô, tỏi", "Nước dừa tươi"],
+          description: "Cá basa kho tộ đậm đà, thịt cá béo mềm thấm gia vị, nước kho sánh mặn ngọt. Món ăn dân dã hao cơm bậc nhất.",
+          prepTime: "15 phút",
+          cookTime: "30 phút",
+          serving: "3-4 người",
+          steps: [
+            "Cá basa cắt khúc, rửa sạch với nước muối, để ráo. Ướp cá với 1 thìa nước mắm, tiêu, hành tỏi băm trong 15 phút.",
+            "Thắng đường: cho 1 thìa dầu và 2 thìa đường vào nồi đất, đun lửa nhỏ đến khi đường tan và chuyển màu cánh gián.",
+            "Cho hành tỏi băm vào phi thơm, rồi xếp cá vào nồi. Rưới nước mắm còn lại và nước dừa tươi ngập mặt cá.",
+            "Đun sôi, hớt bọt, sau đó hạ lửa nhỏ, đậy nắp kho liu riu trong 25-30 phút.",
+            "Khi nước kho cạn sệt, nêm nếm lại cho vừa miệng. Thêm ớt tươi và tiêu.",
+            "Tắt bếp, dọn cá kho nóng ăn cùng cơm trắng và rau luộc."
+          ],
+          tip: "Sử dụng nồi đất để kho cá sẽ giữ nhiệt tốt và cho hương vị thơm ngon hơn. Nước dừa tươi giúp cá có vị ngọt tự nhiên."
+        },
+        {
+          id: 24,
+          title: "Thịt kho tàu",
+          category: "kho",
+          image: DEFAULT_IMAGE,
+          ingredients: ["500g thịt ba chỉ", "10 quả trứng cút", "1 trái dừa tươi", "Đường, nước mắm", "Hành tím, tỏi"],
+          description: "Thịt kho tàu với thịt ba chỉ mềm rục, trứng cút thấm vị, nước kho sánh vàng nâu đẹp mắt. Món ăn truyền thống ngày Tết.",
+          prepTime: "20 phút",
+          cookTime: "60 phút",
+          serving: "4-5 người",
+          steps: [
+            "Thịt ba chỉ rửa sạch, cắt miếng vuông khoảng 4cm. Trứng cút luộc chín, bóc vỏ.",
+            "Thắng 2 thìa đường đến màu cánh gián, cho hành tỏi băm vào phi thơm.",
+            "Cho thịt vào đảo đều cho săn và thấm màu. Nêm 3 thìa nước mắm.",
+            "Đổ nước dừa tươi vào ngập mặt thịt. Đun sôi, hớt bọt.",
+            "Hạ lửa nhỏ, kho liu riu 45 phút cho thịt mềm. Cho trứng cút vào kho cùng 15 phút cuối.",
+            "Khi nước kho sánh lại, thịt mềm rục, nêm lại cho vừa miệng. Rắc tiêu, dọn nóng."
+          ],
+          tip: "Thịt kho tàu ngon nhất khi để qua đêm, hôm sau hâm nóng lại ăn sẽ đậm đà hơn. Chọn thịt ba chỉ có nạc mỡ xen kẽ để không bị khô."
+        },
+        {
+          id: 25,
+          title: "Sườn non kho dứa",
+          category: "kho",
+          image: DEFAULT_IMAGE,
+          ingredients: ["400g sườn non", "1/2 quả dứa", "Nước mắm, đường", "Hành tím, tỏi", "Ớt, tiêu"],
+          description: "Sườn non mềm ngọt quyện với vị chua thanh của dứa, nước kho sền sệt đậm đà. Món kho lạ miệng, cực kỳ hao cơm.",
+          prepTime: "15 phút",
+          cookTime: "35 phút",
+          serving: "3-4 người",
+          steps: [
+            "Sườn non chặt miếng vừa, rửa sạch, chần qua nước sôi rồi để ráo. Dứa gọt vỏ, thái miếng vừa.",
+            "Ướp sườn với 1 thìa nước mắm, tiêu, hành tỏi băm trong 15 phút.",
+            "Thắng 1 thìa đường đến vàng nâu, cho sườn vào đảo săn.",
+            "Thêm dứa, 2 thìa nước mắm, 1 thìa đường, nước lọc xâm xấp mặt sườn.",
+            "Đun sôi, hớt bọt, hạ lửa nhỏ kho 30 phút đến khi sườn mềm và nước sánh.",
+            "Nêm nếm lại, thêm ớt và tiêu. Dọn nóng."
+          ],
+          tip: "Dứa chứa enzyme tự nhiên giúp sườn nhanh mềm hơn. Chọn dứa chín vừa để có vị chua ngọt hài hòa."
+        },
+        // CANH (3 món)
+        {
+          id: 26,
+          title: "Canh chua cá lóc",
+          category: "canh",
+          image: DEFAULT_IMAGE,
+          ingredients: ["1 con cá lóc (khoảng 500g)", "Cà chua, đậu bắp", "Giá đỗ, rau om", "Me chua", "Tỏi, ớt, nước mắm"],
+          description: "Canh chua cá lóc Nam Bộ đậm đà, vị chua thanh từ me, ngọt từ cá, hòa quyện cùng rau củ tươi mát. Món canh giải nhiệt ngày nóng.",
+          prepTime: "20 phút",
+          cookTime: "20 phút",
+          serving: "4 người",
+          steps: [
+            "Cá lóc làm sạch, cắt khúc, ướp chút muối và tiêu. Me chua ngâm nước ấm, dầm lấy nước cốt.",
+            "Cà chua bổ múi cau. Đậu bắp cắt lát xéo. Rau om, ngò gai rửa sạch cắt khúc.",
+            "Phi thơm tỏi, cho cà chua vào xào sơ đến khi ra màu.",
+            "Đổ khoảng 1.5 lít nước vào nồi, cho nước cốt me và cá vào nấu sôi.",
+            "Hớt bọt, nêm nước mắm, đường, bột ngọt cho vừa chua ngọt. Thả đậu bắp vào.",
+            "Khi cá chín, thêm giá đỗ, rau om, tắt bếp. Dọn canh nóng với bún hoặc cơm."
+          ],
+          tip: "Nêm nếm vị chua cay mặn ngọt hài hòa là bí quyết của canh chua ngon. Có thể thay cá lóc bằng cá hú hoặc cá basa."
+        },
+        {
+          id: 27,
+          title: "Canh cải ngọt thịt bằm",
+          category: "canh",
+          image: DEFAULT_IMAGE,
+          ingredients: ["300g cải ngọt", "150g thịt heo bằm", "1 nhánh gừng", "Hành lá", "Muối, tiêu"],
+          description: "Canh cải ngọt xanh mát, thịt bằm ngọt thơm, thêm chút gừng ấm bụng. Món canh đơn giản, nấu nhanh cho bữa cơm hàng ngày.",
+          prepTime: "10 phút",
+          cookTime: "10 phút",
+          serving: "3-4 người",
+          steps: [
+            "Cải ngọt nhặt sạch, rửa kỹ, cắt khúc. Gừng thái sợi nhỏ. Hành lá cắt nhỏ.",
+            "Thịt bằm ướp với chút tiêu, muối trong 5 phút.",
+            "Đun sôi khoảng 1 lít nước, cho gừng vào.",
+            "Thả thịt bằm vào, dùng đũa khuấy nhẹ cho thịt tan ra, không vón cục.",
+            "Khi nước sôi trở lại, hớt bọt, cho cải ngọt vào. Nêm muối vừa ăn.",
+            "Nấu thêm 2-3 phút cho cải chín mềm, rắc hành lá và tiêu, tắt bếp."
+          ],
+          tip: "Cho gừng vào canh giúp khử mùi thịt và làm canh thơm hơn. Không nấu cải quá lâu để giữ màu xanh và độ ngọt."
+        },
+        {
+          id: 28,
+          title: "Canh bí đỏ nấu tôm",
+          category: "canh",
+          image: DEFAULT_IMAGE,
+          ingredients: ["400g bí đỏ", "200g tôm tươi", "Hành lá", "Muối, tiêu", "Dầu ăn"],
+          description: "Canh bí đỏ ngọt bùi, nước canh vàng đẹp mắt, tôm tươi ngọt thịt. Món canh bổ dưỡng cho cả gia đình.",
+          prepTime: "15 phút",
+          cookTime: "15 phút",
+          serving: "3-4 người",
+          steps: [
+            "Bí đỏ gọt vỏ, rửa sạch, cắt miếng vuông vừa ăn.",
+            "Tôm bóc vỏ, bỏ chỉ lưng, rửa sạch, để ráo. Giã hoặc băm nhuyễn tôm.",
+            "Bắc nồi, phi thơm hành băm với chút dầu, cho tôm vào xào sơ cho săn.",
+            "Đổ khoảng 1 lít nước vào nồi, đun sôi. Cho bí đỏ vào nấu chín mềm (khoảng 10 phút).",
+            "Nêm muối, tiêu, bột ngọt vừa ăn.",
+            "Rắc hành lá, tắt bếp. Múc canh ra tô, dọn nóng."
+          ],
+          tip: "Có thể giã tôm để tôm tiết ra vị ngọt tự nhiên hòa vào nước canh. Không nên nấu bí quá nhừ sẽ làm canh bị đục."
+        },
+        // GỎI (1 món)
+        {
+          id: 29,
+          title: "Gỏi gà xé phay",
+          category: "gỏi",
+          image: DEFAULT_IMAGE,
+          ingredients: ["1/2 con gà luộc", "200g bắp cải", "1 củ cà rốt", "Rau răm, húng quế", "Lạc rang", "Chanh, nước mắm, đường, tỏi ớt"],
+          description: "Gỏi gà xé phay chua ngọt cay mặn hài hòa, thịt gà dai ngọt, rau củ giòn tươi, lạc rang bùi béo. Món khai vị tuyệt vời.",
+          prepTime: "20 phút",
+          cookTime: "0 phút (gà luộc sẵn)",
+          serving: "3-4 người",
+          steps: [
+            "Gà luộc để nguội, xé sợi vừa ăn dọc theo thớ thịt.",
+            "Bắp cải thái sợi mỏng, cà rốt gọt vỏ thái sợi. Ngâm rau củ với nước đá 10 phút cho giòn, vớt ra để ráo.",
+            "Rau răm, húng quế rửa sạch, thái nhỏ.",
+            "Pha nước trộn gỏi: 3 thìa nước mắm, 2 thìa đường, 2 thìa nước cốt chanh, tỏi ớt băm. Khuấy đều cho tan.",
+            "Cho gà, bắp cải, cà rốt, rau thơm vào tô lớn. Rưới nước trộn gỏi, dùng đũa hoặc tay trộn đều.",
+            "Bày ra đĩa, rắc lạc rang giã dập lên trên. Dọn kèm bánh phồng tôm hoặc ăn không."
+          ],
+          tip: "Ngâm rau củ trong nước đá trước khi trộn giúp rau củ giòn hơn. Nên trộn gỏi ngay trước khi ăn để rau không bị mềm."
+        },
+        // LẨU (1 món)
+        {
+          id: 30,
+          title: "Lẩu thái hải sản",
+          category: "lẩu",
+          image: DEFAULT_IMAGE,
+          ingredients: ["Tôm, mực, nghêu", "Nấm kim châm, nấm đùi gà", "Sả, lá chanh, ớt", "Nước dùng xương", "Cà chua, dứa", "Bún hoặc mì"],
+          description: "Lẩu thái hải sản chua cay đậm đà, nước dùng thơm nức mùi sả và lá chanh. Hải sản tươi ngon nhúng cùng rau nấm, ấm cúng ngày mưa.",
+          prepTime: "30 phút",
+          cookTime: "30 phút",
+          serving: "4-5 người",
+          steps: [
+            "Nấu nước dùng: ninh xương heo hoặc gà trong 1 tiếng để lấy nước ngọt.",
+            "Sả đập dập cắt khúc, lá chanh rửa sạch. Cà chua bổ múi, dứa thái miếng.",
+            "Phi thơm sả và ớt, cho cà chua và dứa vào xào sơ rồi đổ vào nồi nước dùng.",
+            "Nêm nước mắm, đường, chút sa tế cho vừa chua cay mặn ngọt. Thả lá chanh vào.",
+            "Sơ chế hải sản: tôm rửa sạch, mực cắt khoanh, nghêu ngâm nước muối cho sạch cát.",
+            "Dọn lẩu ra bàn, nhúng hải sản và nấm, rau vào ăn kèm bún hoặc mì."
+          ],
+          tip: "Nước dùng lẩu thái cần có vị chua từ dứa và cà chua, cay từ ớt và sa tế. Không nên nấu hải sản quá lâu trong nồi sẽ bị dai."
+        }
+      ];
+
+      // State
+      let currentCategory = "all";
+      let searchTerm = "";
+
+      // DOM elements
+      const homeView = document.getElementById("homeView");
+      const detailView = document.getElementById("detailView");
+      const recipeGrid = document.getElementById("recipeGrid");
+      const noResultMessage = document.getElementById("noResultMessage");
+      const detailContent = document.getElementById("detailContent");
+      const searchInput = document.getElementById("searchInput");
+      const searchBtn = document.getElementById("searchBtn");
+      const categoryBtns = document.querySelectorAll(".category-btn");
+      const backBtn = document.getElementById("backToHomeBtn");
+
+      // Render danh sách
+      function renderRecipes() {
+        let filtered = recipes.filter(recipe => {
+          const matchCategory = currentCategory === "all" || recipe.category === currentCategory;
+          const lowerSearch = searchTerm.toLowerCase().trim();
+          let matchSearch = true;
+          if (lowerSearch !== "") {
+            matchSearch = recipe.title.toLowerCase().includes(lowerSearch) ||
+                          recipe.ingredients.some(ing => ing.toLowerCase().includes(lowerSearch));
+          }
+          return matchCategory && matchSearch;
+        });
+
+        recipeGrid.innerHTML = "";
+        if (filtered.length === 0) {
+          noResultMessage.classList.remove("hidden");
+        } else {
+          noResultMessage.classList.add("hidden");
+          filtered.forEach(recipe => {
+            const card = document.createElement("div");
+            card.className = "recipe-card";
+            card.setAttribute("data-id", recipe.id);
+            card.innerHTML = `
+              <div class="card-img" style="background-image: url('${recipe.image}');">
+                <span class="card-category">${recipe.category}</span>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">${recipe.title}</h3>
+                <div class="ingredients-preview">
+                  ${recipe.ingredients.slice(0, 2).map(ing => `<span class="ingredient-tag">${ing}</span>`).join('')}
+                  ${recipe.ingredients.length > 2 ? `<span class="ingredient-tag">+${recipe.ingredients.length-2}</span>` : ''}
+                </div>
+              </div>
+            `;
+            card.addEventListener("click", () => showDetail(recipe.id));
+            recipeGrid.appendChild(card);
+          });
+        }
+      }
+
+      // Chi tiết
+      function showDetail(recipeId) {
+        const recipe = recipes.find(r => r.id === recipeId);
+        if (!recipe) return;
+        
+        homeView.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        
+        detailContent.innerHTML = `
+          <div class="detail-header">
+            <span class="detail-category-badge">${recipe.category.toUpperCase()}</span>
+            <h2 style="font-size:1.6rem;">${recipe.title}</h2>
+            <div class="detail-meta">
+              <span><i class="fas fa-clock"></i> Chuẩn bị: ${recipe.prepTime}</span>
+              <span><i class="fas fa-fire"></i> Nấu: ${recipe.cookTime}</span>
+              <span><i class="fas fa-user-friends"></i> Khẩu phần: ${recipe.serving}</span>
+            </div>
+          </div>
+          <img class="detail-img" src="${recipe.image}" alt="${recipe.title}" onerror="this.style.background='#f3d9c3'; this.alt='Hình ảnh minh họa';">
+          <div class="detail-description">
+            <i class="fas fa-quote-left" style="color:#b45f2a; margin-right:8px;"></i>
+            ${recipe.description}
+          </div>
+          <div class="detail-ingredients">
+            <h3><i class="fas fa-shopping-basket"></i> Nguyên liệu</h3>
+            <ul class="ingredient-list">
+              ${recipe.ingredients.map(ing => `<li><i class="fas fa-circle"></i> ${ing}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="steps-section">
+            <h3><i class="fas fa-list-ol"></i> Các bước thực hiện</h3>
+            ${recipe.steps.map((step, idx) => `
+              <div class="step-item">
+                <div class="step-number">${idx+1}</div>
+                <div class="step-text">${step}</div>
+              </div>
+            `).join('')}
+          </div>
+          ${recipe.tip ? `
+          <div class="tip-box">
+            <i class="fas fa-lightbulb"></i>
+            <div><strong>Mẹo nhỏ:</strong> ${recipe.tip}</div>
+          </div>` : ''}
+        `;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function backToHome() {
+        detailView.classList.add("hidden");
+        homeView.classList.remove("hidden");
+        window.scrollTo({ top: 0 });
+      }
+
+      function setActiveCategory(category) {
+        categoryBtns.forEach(btn => {
+          const btnCat = btn.getAttribute("data-category");
+          if (btnCat === category) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      }
+
+      // Events
+      categoryBtns.forEach(btn => {
+        btn.addEventListener("click", function(e) {
+          const category = this.getAttribute("data-category");
+          currentCategory = category;
+          setActiveCategory(category);
+          renderRecipes();
+        });
+      });
+
+      function performSearch() {
+        searchTerm = searchInput.value;
+        renderRecipes();
+      }
+
+      searchBtn.addEventListener("click", performSearch);
+      searchInput.addEventListener("keyup", function(e) {
+        if (e.key === "Enter") performSearch();
+      });
+
+      backBtn.addEventListener("click", backToHome);
+
+      // Init
+      renderRecipes();
+      setActiveCategory("all");
+    })();
+  </script>
+</body>
+</html>
